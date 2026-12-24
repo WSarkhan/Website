@@ -1,5 +1,6 @@
 import { AboutSection } from '../components/organisms/AboutSection'
 import { ContactSection } from '../components/organisms/ContactSection'
+import { Footer } from '../components/organisms/Footer'
 import { Header } from '../components/organisms/Header'
 import { Hero } from '../components/organisms/Hero'
 import { WorkGrid } from '../components/organisms/WorkGrid'
@@ -20,6 +21,7 @@ export function HomePage() {
         <AboutSection />
         <ContactSection />
       </main>
+      <Footer />
     </>
   )
 }
