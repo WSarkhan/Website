@@ -1,4 +1,5 @@
 import { AboutSection } from '../components/organisms/AboutSection'
+import { ContactSection } from '../components/organisms/ContactSection'
 import { Header } from '../components/organisms/Header'
 import { Hero } from '../components/organisms/Hero'
 import { WorkGrid } from '../components/organisms/WorkGrid'
@@ -17,6 +18,7 @@ export function HomePage() {
         <Hero />
         <WorkGrid />
         <AboutSection />
+        <ContactSection />
       </main>
     </>
   )
