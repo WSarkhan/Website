@@ -1,3 +1,4 @@
+import { AboutSection } from '../components/organisms/AboutSection'
 import { Header } from '../components/organisms/Header'
 import { Hero } from '../components/organisms/Hero'
 import { WorkGrid } from '../components/organisms/WorkGrid'
@@ -15,6 +16,7 @@ export function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <WorkGrid />
+        <AboutSection />
       </main>
     </>
   )
