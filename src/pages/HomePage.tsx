@@ -1,4 +1,5 @@
 import { Header } from '../components/organisms/Header'
+import { Hero } from '../components/organisms/Hero'
 
 export function HomePage() {
   return (
@@ -10,7 +11,9 @@ export function HomePage() {
         Skip to content
       </a>
       <Header />
-      <main id="main-content" tabIndex={-1}></main>
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+      </main>
     </>
   )
 }
