@@ -1,9 +1,7 @@
+import { HomePage } from './pages/HomePage'
+
 function App() {
-  return (
-    <>
-      <p>Website Test</p>
-    </>
-  )
+  return <HomePage />
 }
 
 export default App
