@@ -1,5 +1,6 @@
 import { Header } from '../components/organisms/Header'
 import { Hero } from '../components/organisms/Hero'
+import { WorkGrid } from '../components/organisms/WorkGrid'
 
 export function HomePage() {
   return (
@@ -13,6 +14,7 @@ export function HomePage() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <WorkGrid />
       </main>
     </>
   )
