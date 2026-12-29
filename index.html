@@ -1,12 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>website</title>
+    <!-- Private preview: remove only when the site is ready to be indexed. -->
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Ward Sarkhan, software developer with a background in construction and quantity surveying."
+    />
+    <title>Ward Sarkhan | Software developer</title>
+    <script>
+      // Set the theme before first paint. src/hooks/useTheme.ts takes over from here.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('ward-theme')
+        } catch {
+          // Storage is unavailable, so follow the device.
+        }
+        if (saved !== 'light' && saved !== 'dark') {
+          saved = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+        }
+        document.documentElement.dataset.theme = saved
+      })()
+    </script>
   </head>
-  <body>
+  <body id="top">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

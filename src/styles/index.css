@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import './colors.css';
+
+/* Tall enough for a sticky header. Short windows are usually zoomed in. */
+@custom-variant tall (@media (min-height: 20rem));
+
+@theme {
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  --breakpoint-xs: 23rem;
+}
+
+@layer base {
+  /* Keeps anchor targets clear of the sticky header, which is two rows below xs. */
+  html {
+    @apply scroll-pt-4 motion-safe:scroll-smooth tall:scroll-pt-34 tall:xs:scroll-pt-24;
+  }
+
+  body {
+    @apply bg-page text-main;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif leading-none tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-accent;
+  }
+}
