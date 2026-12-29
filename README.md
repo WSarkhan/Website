@@ -23,6 +23,8 @@ npm run dev
 | `npm run build`   | Type-checks and builds for production |
 | `npm run preview` | Serves the production build locally   |
 | `npm run lint`    | Runs ESLint                           |
+| `npm run format`  | Formats the code with Prettier        |
+| `npm run check`   | Checks formatting, lint and the build |
 
 ## Project structure
 
