@@ -12,10 +12,10 @@ const sectionByHash: Partial<Record<string, SectionId>> = {
 }
 
 function sectionAtScrollPosition(): SectionId {
+  if (window.scrollY <= 0) return 'home'
+
   const root = document.documentElement
-  const atBottom =
-    window.scrollY > 0 &&
-    window.scrollY + window.innerHeight >= root.scrollHeight - 2
+  const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2
   if (atBottom) return 'about'
 
   const headerBottom =
@@ -28,8 +28,14 @@ function sectionAtScrollPosition(): SectionId {
     const landing =
       scrollPadding +
       (parseFloat(getComputedStyle(section).scrollMarginTop) || 0)
-    // One extra pixel absorbs fractional scroll positions after a jump.
-    const activationLine = Math.max(headerBottom, landing) + 1
+    // A third of the way down, so a section counts once it fills most of the
+    // screen. On short screens, use where anchor jumps land, plus one pixel for
+    // fractional scroll positions.
+    const activationLine = Math.max(
+      window.innerHeight / 3,
+      headerBottom + 1,
+      landing + 1
+    )
     if (section.getBoundingClientRect().top <= activationLine) return id
   }
   return 'home'
