@@ -11,8 +11,8 @@ export function Hero() {
         Software developer
       </h1>
       <p className="max-w-xl text-muted md:text-lg lg:text-xl">
-        I’m Ward. My background is in quantity surveying, where I learnt to spot
-        the work that software could make easier.
+        I&rsquo;m Ward. I build web and mobile apps, and tools that take the
+        manual work out of everyday jobs.
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
         <Button href="#work">View selected work</Button>
