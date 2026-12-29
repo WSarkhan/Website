@@ -23,11 +23,11 @@ export function ContactSection() {
           <SectionHeading
             id="contact-title"
             tag="Contact"
-            title="Let’s talk."
+            title="Let&rsquo;s talk."
           />
           <p className="max-w-sm text-muted">
-            Have a project in mind, or a process you’d like to make easier? Tell
-            me a bit about it.
+            Have a project in mind, or a process you&rsquo;d like to make
+            easier? Tell me a bit about it.
           </p>
         </div>
         <dl className="grid min-w-0 gap-3 rounded-2xl border border-line bg-surface p-4 md:col-span-3 md:p-6">

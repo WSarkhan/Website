@@ -9,12 +9,12 @@ export function AboutSection() {
           <SectionHeading id="about-title" tag="Background" title="About me" />
         </div>
         <p className="max-w-xl text-muted md:col-span-3">
-          I’m a full-stack developer with a background in economics, estimating
-          and quantity surveying. I’ve built web and mobile apps professionally
-          with TypeScript, React, Node.js and PostgreSQL. I now work in sports
-          construction, where I also automate the slow, manual parts of
-          commercial reporting. I like building useful systems for problems I’ve
-          seen first-hand.
+          I&rsquo;m a full-stack developer with a background in economics,
+          estimating and quantity surveying. I&rsquo;ve built web and mobile
+          apps professionally with TypeScript, React, Node.js and PostgreSQL. I
+          now work in sports construction, where I also automate the slow,
+          manual parts of commercial reporting. I like building useful systems
+          for problems I&rsquo;ve seen first-hand.
         </p>
       </Container>
     </section>
