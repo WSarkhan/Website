@@ -28,5 +28,5 @@ it. Use the standard scale and the named theme colours rather than bracketed val
 ## Before going public
 
 - Replace the placeholder projects with real case studies.
-- Decide how people get in touch. The contact form only copies a draft to the clipboard.
+- Add a contact form that sends messages. For now the section links to GitHub and LinkedIn.
 - Remove the `noindex` tag from `index.html`.

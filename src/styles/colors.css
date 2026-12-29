@@ -11,8 +11,8 @@
   --color-*: initial;
 
   /* Backgrounds */
-  --color-page: #fff7ee; /* the page itself, and form inputs */
-  --color-surface: #fffbf6; /* the contact form panel */
+  --color-page: #fff7ee; /* the page itself */
+  --color-surface: #fffbf6; /* the contact links panel */
   --color-bar: #f7ece3; /* nav pill, theme switch, footer */
 
   /* Text */
