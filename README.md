@@ -1,32 +1,38 @@
 # Ward Sarkhan portfolio
 
-One-page portfolio built with React, TypeScript and Vite.
+My personal site: a one-page portfolio with light and dark themes, built mobile first.
+
+**Status:** in progress. The project cards are placeholders while I write the case studies.
+
+## Built with
+
+- React and TypeScript
+- Tailwind CSS
+- Vite
+
+## Run it locally
 
 ```sh
 npm install
-npm run dev      # local development
-npm run build    # type-check and production build
-npm run lint
+npm run dev
 ```
 
-## Where things live
+| Command           | What it does                          |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Starts the development server         |
+| `npm run build`   | Type-checks and builds for production |
+| `npm run preview` | Serves the production build locally   |
+| `npm run lint`    | Runs ESLint                           |
 
-- `src/components/`: `atoms`, `molecules` and `organisms`. Components only import from their own
-  layer or the ones below it, so an atom never imports a molecule.
-- `src/pages/`: whole pages, assembled from organisms.
-- `src/data/projects.ts`: project cards. All three are placeholders, and the first is featured.
-- `src/styles/colors.css`: every colour, light then dark. `src/styles/index.css`: fonts and base styles.
-- `src/hooks/useActiveSection.ts`: decides which nav link is current from scroll position.
-- `src/hooks/useTheme.ts`: follows the device theme until the visitor chooses one. The inline
-  script in `index.html` applies the same choice before first paint.
+## Project structure
 
-## Styling
+```
+src/
+  components/   atoms, molecules and organisms
+  data/         project card content
+  hooks/        theme and active nav section
+  pages/        full pages built from organisms
+  styles/       colours, fonts and base styles
+```
 
-Tailwind, mobile first: unprefixed classes are the phone layout, and `md:`, `lg:` and `xl:` add to
-it. Use the standard scale and the named theme colours rather than bracketed values.
-
-## Before going public
-
-- Replace the placeholder projects with real case studies.
-- Add a contact form that sends messages. For now the section links to GitHub and LinkedIn.
-- Remove the `noindex` tag from `index.html`.
+Components follow atomic design: each one only imports from its own layer or the layers below it.
