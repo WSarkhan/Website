@@ -6,14 +6,9 @@ export type Project = {
   title: string
   description: string
   art: ProjectArtName
-  /** Shown top right on the card. */
   status: string
 }
 
-/**
- * Placeholders until real case studies exist. The first entry is the featured
- * card. Cards stay non-interactive until there is a real page to link to.
- */
 export const projects: Project[] = [
   {
     id: 'web-application',

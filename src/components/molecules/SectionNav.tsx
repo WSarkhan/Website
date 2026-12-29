@@ -7,7 +7,6 @@ const links: { id: SectionId; href: string; label: string }[] = [
   { id: 'about', href: '#about', label: 'About' },
 ]
 
-/** Lines the pill up with the current link. Only the pill moves, never the links. */
 function placePill(nav: HTMLElement, pill: HTMLElement) {
   const link = nav.querySelector<HTMLElement>('[aria-current]')
   if (!link) return

@@ -4,7 +4,6 @@ import { Tag } from '../atoms/Tag'
 
 type ProjectCardProps = {
   project: Project
-  /** The large card. It spans both rows from the md breakpoint up. */
   featured?: boolean
 }
 

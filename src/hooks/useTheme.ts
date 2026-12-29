@@ -2,7 +2,6 @@ import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-// The inline script in index.html reads the same key before first paint.
 const STORAGE_KEY = 'ward-theme'
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -20,7 +19,6 @@ function subscribeToDevice(onChange: () => void) {
   return () => darkQuery.removeEventListener('change', onChange)
 }
 
-/** Follows the device theme until the visitor picks one, then remembers their choice. */
 export function useTheme() {
   const deviceIsDark = useSyncExternalStore(
     subscribeToDevice,

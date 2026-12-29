@@ -10,7 +10,6 @@ const variants = {
 type ButtonProps = {
   children: string
   variant?: keyof typeof variants
-  /** Renders a link when set, otherwise a submit button. */
   href?: string
 }
 

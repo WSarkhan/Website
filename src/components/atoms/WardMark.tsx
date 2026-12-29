@@ -1,4 +1,3 @@
-/** The A1 "Ward." wordmark, linked to the top of the page. */
 export function WardMark() {
   return (
     <a

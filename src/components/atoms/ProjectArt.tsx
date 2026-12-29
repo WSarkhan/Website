@@ -106,7 +106,6 @@ const art = {
   'dev-tool': DevToolArt,
 } satisfies Record<ProjectArtName, () => React.JSX.Element>
 
-/** Decorative illustration for a project card. */
 export function ProjectArt({ name }: { name: ProjectArtName }) {
   const Art = art[name]
   return <Art />

@@ -1,45 +1,29 @@
-/*
- * Every colour on the site.
- *
- * Each name becomes Tailwind classes: --color-page gives bg-page, text-page,
- * border-page and so on. To change a colour, edit it here in both themes.
- */
-
-/* Light theme */
 @theme {
-  /* Only the colours below exist, so bg-red-500 and friends do nothing. */
   --color-*: initial;
 
-  /* Backgrounds */
-  --color-page: #fff7ee; /* the page itself */
-  --color-surface: #fffbf6; /* the contact links panel */
-  --color-bar: #f7ece3; /* nav pill, theme switch, footer */
+  --color-page: #fff7ee;
+  --color-surface: #fffbf6;
+  --color-bar: #f7ece3;
 
-  /* Text */
-  --color-main: #2b211c; /* headings and normal text */
-  --color-muted: #604b40; /* descriptions and small print */
+  --color-main: #2b211c;
+  --color-muted: #604b40;
 
-  /* Lines */
-  --color-line: #d8bfaf; /* dividers and card edges */
-  --color-line-strong: #886b5c; /* inputs, nav pill, theme switch */
+  --color-line: #d8bfaf;
+  --color-line-strong: #886b5c;
 
-  /* Purple text, links, icons and outlines */
   --color-accent: #513069;
   --color-accent-hover: #7a4a9c;
 
-  /* The lilac highlight: main button, current nav link, switch */
   --color-lilac: #d6b8eb;
   --color-lilac-hover: #c49be0;
-  --color-on-lilac: #241722; /* text on top of lilac */
+  --color-on-lilac: #241722;
 
-  /* Project cards and their illustrations */
   --color-card: #f3edf7;
   --color-card-featured: #eadef2;
   --color-art: #d7c2e5;
   --color-art-line: #73518a;
 }
 
-/* Dark theme: same names, different values. on-lilac and lilac stay the same. */
 :root {
   color-scheme: light;
 }

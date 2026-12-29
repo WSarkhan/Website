@@ -3,7 +3,6 @@ import { WardMark } from '../atoms/WardMark'
 import { Container } from '../atoms/Container'
 import { SectionNav } from '../molecules/SectionNav'
 
-/** Two rows on the narrowest phones, one row from the xs breakpoint up. */
 export function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-page">

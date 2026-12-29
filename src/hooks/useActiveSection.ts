@@ -11,7 +11,6 @@ const sectionByHash: Partial<Record<string, SectionId>> = {
   '#contact': 'about',
 }
 
-/** The last section whose top has passed the point where anchor jumps land. */
 function sectionAtScrollPosition(): SectionId {
   const root = document.documentElement
   const atBottom =
@@ -36,10 +35,6 @@ function sectionAtScrollPosition(): SectionId {
   return 'home'
 }
 
-/**
- * Tracks the section being read. Scrolling only updates this value: it never
- * rewrites the URL hash or moves keyboard focus.
- */
 export function useActiveSection(): SectionId {
   const [active, setActive] = useState<SectionId>(
     () => sectionByHash[window.location.hash] ?? 'home'
@@ -64,7 +59,6 @@ export function useActiveSection(): SectionId {
 
     function follow(section: SectionId | undefined) {
       if (!section) return
-      // Wait a frame so the browser has finished jumping to the anchor.
       requestAnimationFrame(() => {
         followed = { section, scrollY: window.scrollY }
         update()

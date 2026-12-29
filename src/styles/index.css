@@ -4,7 +4,6 @@
 @theme {
   --font-serif: Georgia, 'Times New Roman', serif;
 
-  /* The one custom breakpoint: from here the header fits on a single row. */
   --breakpoint-xs: 23rem;
 }
 
