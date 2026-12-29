@@ -10,7 +10,7 @@
 @layer base {
   /* Keeps anchor targets clear of the sticky header, which is two rows below xs. */
   html {
-    @apply scroll-pt-34 xs:scroll-pt-24;
+    @apply scroll-pt-34 motion-safe:scroll-smooth xs:scroll-pt-24;
   }
 
   body {

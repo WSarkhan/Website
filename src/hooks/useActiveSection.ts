@@ -50,11 +50,14 @@ export function useActiveSection(): SectionId {
     let frame = 0
     // A followed link wins until the page moves away from where it landed. On
     // very tall screens the target may not be able to reach the activation line.
-    let followed: { section: SectionId; scrollY: number } | null = null
+    // landedAt stays null while the page is still scrolling to the target.
+    let followed: { section: SectionId; landedAt: number | null } | null = null
+    let landingTimer = 0
 
     function update() {
       frame = 0
-      if (followed && Math.abs(window.scrollY - followed.scrollY) > 2)
+      const landedAt = followed?.landedAt ?? null
+      if (landedAt !== null && Math.abs(window.scrollY - landedAt) > 2)
         followed = null
       setActive(followed?.section ?? sectionAtScrollPosition())
     }
@@ -65,10 +68,27 @@ export function useActiveSection(): SectionId {
 
     function follow(section: SectionId | undefined) {
       if (!section) return
-      requestAnimationFrame(() => {
-        followed = { section, scrollY: window.scrollY }
-        update()
-      })
+      followed = { section, landedAt: null }
+      waitForLanding()
+      scheduleUpdate()
+    }
+
+    function waitForLanding() {
+      clearTimeout(landingTimer)
+      landingTimer = window.setTimeout(() => {
+        if (followed) followed.landedAt = window.scrollY
+      }, 150)
+    }
+
+    function handleScroll() {
+      if (followed?.landedAt === null) waitForLanding()
+      scheduleUpdate()
+    }
+
+    function handleManualScroll() {
+      if (followed?.landedAt !== null) return
+      followed = null
+      scheduleUpdate()
     }
 
     function handleClick(event: MouseEvent) {
@@ -87,19 +107,26 @@ export function useActiveSection(): SectionId {
     ) as PerformanceNavigationTiming[]
     const { hash } = window.location
     if (hash && navigation?.type === 'navigate') {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: 'instant' })
       follow(sectionByHash[hash])
     } else {
       scheduleUpdate()
     }
 
     document.addEventListener('click', handleClick)
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('wheel', handleManualScroll, { passive: true })
+    window.addEventListener('touchmove', handleManualScroll, { passive: true })
     window.addEventListener('resize', scheduleUpdate)
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(landingTimer)
       document.removeEventListener('click', handleClick)
-      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('wheel', handleManualScroll)
+      window.removeEventListener('touchmove', handleManualScroll)
       window.removeEventListener('resize', scheduleUpdate)
     }
   }, [])
