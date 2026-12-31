@@ -2,7 +2,7 @@
 
 My personal site: a one-page portfolio with light and dark themes, built mobile first.
 
-**Status:** in progress. The project cards are placeholders while I write the case studies.
+**Status:** in progress. NC News is the first real project card, and more are on the way.
 
 ## Built with
 

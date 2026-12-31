@@ -9,7 +9,7 @@ export function WorkGrid() {
       <Container className="grid gap-5 border-t border-line pt-5 pb-12 md:pb-16 lg:pb-20">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <SectionHeading id="work-title" title="Selected work" />
-          <p className="text-muted">Project placeholders for this preview.</p>
+          <p className="text-muted">More projects on the way.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-5 md:grid-rows-2">
           {projects.map((project, index) => (

@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import './colors.css';
 
+/* Follows the site's theme switch instead of the device setting. */
+@custom-variant dark (&:where([data-theme='dark'] *));
+
 /* Tall enough for a sticky header. Short windows are usually zoomed in. */
 @custom-variant tall (@media (min-height: 20rem));
 
@@ -8,6 +11,9 @@
   --font-serif: Georgia, 'Times New Roman', serif;
 
   --breakpoint-xs: 23rem;
+
+  /* Goes slightly past the end, then settles back. */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
