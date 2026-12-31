@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useActiveSection, type SectionId } from '../../hooks/useActiveSection'
+import { useRestoreScroll } from '../../hooks/useRestoreScroll'
 
-const links: { id: SectionId; href: string; label: string }[] = [
-  { id: 'home', href: '#top', label: 'Home' },
-  { id: 'work', href: '#work', label: 'Work' },
-  { id: 'about', href: '#about', label: 'About' },
+const links: { id: SectionId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
 ]
 
 function placePill(nav: HTMLElement, pill: HTMLElement) {
@@ -17,6 +18,7 @@ function placePill(nav: HTMLElement, pill: HTMLElement) {
 }
 
 export function SectionNav() {
+  useRestoreScroll()
   const activeSection = useActiveSection()
   const navRef = useRef<HTMLElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
@@ -31,11 +33,11 @@ export function SectionNav() {
     const pill = pillRef.current
     if (!nav || !pill) return
 
-    // Fires once on load and again whenever the nav changes size. Both should
-    // snap into place, so the slide is switched off while re-measuring.
+    // The pill should only slide between links, not on load or resize.
     const observer = new ResizeObserver(() => {
       pill.style.transition = 'none'
       placePill(nav, pill)
+      // Makes the browser apply the move before the slide is switched back on.
       void pill.offsetWidth
       pill.style.transition = ''
     })
@@ -54,17 +56,17 @@ export function SectionNav() {
         aria-hidden="true"
         ref={pillRef}
       />
-      {links.map(({ id, href, label }) => {
+      {links.map(({ id, label }) => {
         const isActive = id === activeSection
         return (
           <a
             key={id}
-            className={`relative grid min-h-11 place-items-center rounded-full px-2.5 text-sm font-bold transition-colors duration-200 ease-out focus-visible:-outline-offset-4 motion-reduce:transition-none md:px-5 ${
+            className={`relative grid min-h-11 place-items-center rounded-full px-2.5 text-sm font-bold focus-visible:-outline-offset-4 md:px-5 ${
               isActive
                 ? 'text-on-lilac focus-visible:outline-on-lilac forced-colors:underline'
                 : 'text-main hover:bg-lilac/25 focus-visible:outline-main'
             }`}
-            href={href}
+            href={`#${id}`}
             aria-current={isActive ? 'location' : undefined}
           >
             {label}

@@ -21,7 +21,7 @@ export function Footer() {
       </Container>
       <Container className="flex flex-wrap items-center justify-between gap-x-5 border-t border-line py-3 text-sm">
         <span>© {new Date().getFullYear()} Ward Sarkhan</span>
-        <TextLink href="#top">Back to top</TextLink>
+        <TextLink href="#home">Back to top</TextLink>
       </Container>
     </footer>
   )
