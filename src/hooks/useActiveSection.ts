@@ -4,7 +4,7 @@ export type SectionId = 'home' | 'work' | 'about'
 
 const sectionByHash: Partial<Record<string, SectionId>> = {
   '': 'home',
-  '#top': 'home',
+  '#home': 'home',
   '#work': 'work',
   '#about': 'about',
   '#contact': 'about',
@@ -51,8 +51,7 @@ export function useActiveSection(): SectionId {
       following = false
       setClickedSection(null)
     }
-    // Scrolling by hand stops the page where it is.
-    const interrupt = () => {
+    const stopScrolling = () => {
       if (!following) return
       window.scrollTo({ top: window.scrollY, behavior: 'instant' })
       release()
@@ -65,18 +64,17 @@ export function useActiveSection(): SectionId {
       if (link) follow(link.getAttribute('href') ?? '')
     }
 
-    document.addEventListener('click', handleClick)
-    document.addEventListener('scrollend', release)
-    window.addEventListener('hashchange', handleHashChange)
-    window.addEventListener('wheel', interrupt, { passive: true })
-    window.addEventListener('touchmove', interrupt, { passive: true })
-    return () => {
-      document.removeEventListener('click', handleClick)
-      document.removeEventListener('scrollend', release)
-      window.removeEventListener('hashchange', handleHashChange)
-      window.removeEventListener('wheel', interrupt)
-      window.removeEventListener('touchmove', interrupt)
-    }
+    const controller = new AbortController()
+    const { signal } = controller
+    document.addEventListener('click', handleClick, { signal })
+    document.addEventListener('scrollend', release, { signal })
+    window.addEventListener('hashchange', handleHashChange, { signal })
+    window.addEventListener('wheel', stopScrolling, { passive: true, signal })
+    window.addEventListener('touchmove', stopScrolling, {
+      passive: true,
+      signal,
+    })
+    return () => controller.abort()
   }, [])
 
   return clickedSection ?? scrolledSection

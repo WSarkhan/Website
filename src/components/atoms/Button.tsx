@@ -1,27 +1,15 @@
-const base =
-  'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2 font-bold transition-colors motion-reduce:transition-none'
-
-const variants = {
-  primary: 'border-accent bg-lilac text-on-lilac hover:bg-lilac-hover',
-  secondary:
-    'border-line-strong bg-card-featured text-main hover:bg-lilac hover:text-on-lilac',
-}
-
 type ButtonProps = {
+  href: string
   children: string
-  variant?: keyof typeof variants
-  href?: string
 }
 
-export function Button({ children, variant = 'primary', href }: ButtonProps) {
-  const className = `${base} ${variants[variant]}`
-  return href ? (
-    <a className={className} href={href}>
+export function Button({ href, children }: ButtonProps) {
+  return (
+    <a
+      className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent bg-lilac px-4 py-2 font-bold text-on-lilac transition-colors hover:bg-lilac-hover motion-reduce:transition-none"
+      href={href}
+    >
       {children}
     </a>
-  ) : (
-    <button className={className} type="submit">
-      {children}
-    </button>
   )
 }

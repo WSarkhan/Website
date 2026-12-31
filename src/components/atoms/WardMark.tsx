@@ -2,7 +2,7 @@ export function WardMark() {
   return (
     <a
       className="grid min-h-11 min-w-14 place-items-center rounded-lg text-main"
-      href="#top"
+      href="#home"
       aria-label="Ward Sarkhan, home"
     >
       <svg className="w-14 md:w-18" aria-hidden="true" viewBox="0 0 138 44">
