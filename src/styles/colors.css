@@ -20,8 +20,6 @@
 
   --color-card: #f3edf7;
   --color-card-featured: #eadef2;
-  --color-art: #d7c2e5;
-  --color-art-line: #73518a;
 }
 
 :root {
@@ -48,6 +46,4 @@
 
   --color-card: #221b28;
   --color-card-featured: #2b1f33;
-  --color-art: #402d4e;
-  --color-art-line: #aa8dbf;
 }
