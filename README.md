@@ -32,7 +32,7 @@ npm run dev
 src/
   components/   atoms, molecules and organisms
   data/         project card content
-  hooks/        theme and active nav section
+  hooks/        theme, active nav section and scroll position
   pages/        full pages built from organisms
   styles/       colours, fonts and base styles
 ```

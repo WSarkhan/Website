@@ -79,19 +79,5 @@ export function useActiveSection(): SectionId {
     }
   }, [])
 
-  // React renders after the browser first looks for the hash target, so do the
-  // jump for fresh visits. Reload and Back/Forward restore their own position.
-  useEffect(() => {
-    const [navigation] = performance.getEntriesByType(
-      'navigation'
-    ) as PerformanceNavigationTiming[]
-    const { hash } = window.location
-    if (hash && navigation?.type === 'navigate') {
-      document
-        .getElementById(hash.slice(1))
-        ?.scrollIntoView({ behavior: 'instant' })
-    }
-  }, [])
-
   return clickedSection ?? scrolledSection
 }

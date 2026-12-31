@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useActiveSection, type SectionId } from '../../hooks/useActiveSection'
+import { useRestoreScroll } from '../../hooks/useRestoreScroll'
 
 const links: { id: SectionId; href: string; label: string }[] = [
   { id: 'home', href: '#top', label: 'Home' },
@@ -17,6 +18,7 @@ function placePill(nav: HTMLElement, pill: HTMLElement) {
 }
 
 export function SectionNav() {
+  useRestoreScroll()
   const activeSection = useActiveSection()
   const navRef = useRef<HTMLElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
@@ -59,7 +61,7 @@ export function SectionNav() {
         return (
           <a
             key={id}
-            className={`relative grid min-h-11 place-items-center rounded-full px-2.5 text-sm font-bold transition-colors duration-200 ease-out focus-visible:-outline-offset-4 motion-reduce:transition-none md:px-5 ${
+            className={`relative grid min-h-11 place-items-center rounded-full px-2.5 text-sm font-bold focus-visible:-outline-offset-4 md:px-5 ${
               isActive
                 ? 'text-on-lilac focus-visible:outline-on-lilac forced-colors:underline'
                 : 'text-main hover:bg-lilac/25 focus-visible:outline-main'
